@@ -1,0 +1,1 @@
+/Library/Developer/CommandLineTools/usr/bin/cc  -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names "CMakeFiles/hst-demo.dir/compiler/compiler_main.c.o" -o hst-demo  libhst_compiler.a libhst_core.a

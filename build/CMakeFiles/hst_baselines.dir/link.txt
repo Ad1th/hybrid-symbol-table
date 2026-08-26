@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libhst_baselines.a CMakeFiles/hst_baselines.dir/baselines/linear/linear_table.c.o CMakeFiles/hst_baselines.dir/baselines/avl/avl_table.c.o CMakeFiles/hst_baselines.dir/baselines/chained_hash/chained_hash_table.c.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libhst_baselines.a

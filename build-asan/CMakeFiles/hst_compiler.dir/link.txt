@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libhst_compiler.a CMakeFiles/hst_compiler.dir/compiler/lexer.c.o CMakeFiles/hst_compiler.dir/compiler/parser.c.o CMakeFiles/hst_compiler.dir/compiler/semantic.c.o CMakeFiles/hst_compiler.dir/compiler/ir.c.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libhst_compiler.a

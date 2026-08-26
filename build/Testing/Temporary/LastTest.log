@@ -1,0 +1,230 @@
+Start testing: Aug 26 15:34 IST
+----------------------------------------------------------
+1/10 Testing: test_arena
+1/10 Test: test_arena
+Command: "/Users/adith/hybrid-symbol-table/build/test_arena"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_arena" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_arena.c ===
+PASS: test_arena_basic_alloc
+PASS: test_arena_mark_rewind
+PASS: test_arena_multi_chunk_growth
+-----------------------
+3 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_arena" end time: Aug 26 15:34 IST
+"test_arena" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/10 Testing: test_interner
+2/10 Test: test_interner
+Command: "/Users/adith/hybrid-symbol-table/build/test_interner"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_interner" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_interner.c ===
+PASS: test_interner_basic
+PASS: test_interner_growth
+-----------------------
+2 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_interner" end time: Aug 26 15:34 IST
+"test_interner" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/10 Testing: test_scope
+3/10 Test: test_scope
+Command: "/Users/adith/hybrid-symbol-table/build/test_scope"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_scope" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_scope.c ===
+PASS: test_scope_tier_a_and_promotion
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_scope" end time: Aug 26 15:34 IST
+"test_scope" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/10 Testing: test_hash
+4/10 Test: test_hash
+Command: "/Users/adith/hybrid-symbol-table/build/test_hash"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_hash" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_hash.c ===
+PASS: test_hash_mixing
+PASS: test_hash_string
+-----------------------
+2 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_hash" end time: Aug 26 15:34 IST
+"test_hash" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/10 Testing: test_cache
+5/10 Test: test_cache
+Command: "/Users/adith/hybrid-symbol-table/build/test_cache"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_cache" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_cache.c ===
+PASS: test_cache_operations
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cache" end time: Aug 26 15:34 IST
+"test_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/10 Testing: test_ordered_index
+6/10 Test: test_ordered_index
+Command: "/Users/adith/hybrid-symbol-table/build/test_ordered_index"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_ordered_index" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_ordered_index.c ===
+PASS: test_ordered_index_sorting
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_ordered_index" end time: Aug 26 15:34 IST
+"test_ordered_index" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/10 Testing: test_integration
+7/10 Test: test_integration
+Command: "/Users/adith/hybrid-symbol-table/build/test_integration"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_integration" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_integration.c ===
+PASS: test_full_lifecycle_and_shadowing
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_integration" end time: Aug 26 15:34 IST
+"test_integration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/10 Testing: test_correctness
+8/10 Test: test_correctness
+Command: "/Users/adith/hybrid-symbol-table/build/test_correctness"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_correctness" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_correctness.c ===
+PASS: test_correctness_basic
+PASS: test_correctness_deep_nesting
+PASS: test_correctness_large_tier_b_population
+PASS: test_correctness_rapid_scope_cycles
+-----------------------
+4 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_correctness" end time: Aug 26 15:34 IST
+"test_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/10 Testing: test_namespaces
+9/10 Test: test_namespaces
+Command: "/Users/adith/hybrid-symbol-table/build/test_namespaces"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_namespaces" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_namespaces.c ===
+PASS: test_namespace_coexistence
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_namespaces" end time: Aug 26 15:34 IST
+"test_namespaces" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/10 Testing: test_differential
+10/10 Test: test_differential
+Command: "/Users/adith/hybrid-symbol-table/build/test_differential"
+Directory: /Users/adith/hybrid-symbol-table/build
+"test_differential" start time: Aug 26 15:34 IST
+Output:
+----------------------------------------------------------
+
+=== Unity Test Suite: test_differential.c ===
+PASS: test_differential_fuzz
+-----------------------
+1 Tests 0 Failures 0 Ignored
+OK
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_differential" end time: Aug 26 15:34 IST
+"test_differential" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 26 15:34 IST

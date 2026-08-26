@@ -1,0 +1,10 @@
+build/
+build-asan/
+.venv/
+__pycache__/
+*.o
+*.a
+*.dylib
+*.so
+*.out
+.DS_Store

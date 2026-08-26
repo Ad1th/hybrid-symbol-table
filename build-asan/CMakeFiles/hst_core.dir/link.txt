@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libhst_core.a CMakeFiles/hst_core.dir/src/arena.c.o CMakeFiles/hst_core.dir/src/interner.c.o CMakeFiles/hst_core.dir/src/hash.c.o CMakeFiles/hst_core.dir/src/cache.c.o CMakeFiles/hst_core.dir/src/ordered_index.c.o CMakeFiles/hst_core.dir/src/scope.c.o CMakeFiles/hst_core.dir/src/metrics.c.o CMakeFiles/hst_core.dir/src/hst.c.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libhst_core.a
