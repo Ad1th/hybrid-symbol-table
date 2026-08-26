@@ -99,6 +99,14 @@ typedef struct {
 #pragma pack(pop)
 
 _Static_assert(sizeof(hst_symbol_record_t) == 24, "hst_symbol_record_t must be exactly 24 bytes");
+_Static_assert(offsetof(hst_symbol_record_t, sym_id) == 0, "sym_id offset must be 0");
+_Static_assert(offsetof(hst_symbol_record_t, type_id) == 4, "type_id offset must be 4");
+_Static_assert(offsetof(hst_symbol_record_t, scope_id) == 8, "scope_id offset must be 8");
+_Static_assert(offsetof(hst_symbol_record_t, offset) == 12, "offset offset must be 12");
+_Static_assert(offsetof(hst_symbol_record_t, flags) == 16, "flags offset must be 16");
+_Static_assert(offsetof(hst_symbol_record_t, src_line) == 18, "src_line offset must be 18");
+_Static_assert(offsetof(hst_symbol_record_t, src_col) == 20, "src_col offset must be 20");
+_Static_assert(offsetof(hst_symbol_record_t, reserved) == 22, "reserved offset must be 22");
 
 /* Attributes structure used on insertion */
 typedef struct {

@@ -95,6 +95,7 @@ test_scope_EXTERNAL_OBJECTS =
 
 test_scope: CMakeFiles/test_scope.dir/tests/unit/test_scope.c.o
 test_scope: CMakeFiles/test_scope.dir/build.make
+test_scope: libhst_compiler.a
 test_scope: libhst_core.a
 test_scope: libhst_baselines.a
 test_scope: libunity.a

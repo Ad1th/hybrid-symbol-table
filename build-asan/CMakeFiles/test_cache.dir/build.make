@@ -95,6 +95,7 @@ test_cache_EXTERNAL_OBJECTS =
 
 test_cache: CMakeFiles/test_cache.dir/tests/unit/test_cache.c.o
 test_cache: CMakeFiles/test_cache.dir/build.make
+test_cache: libhst_compiler.a
 test_cache: libhst_core.a
 test_cache: libhst_baselines.a
 test_cache: libunity.a

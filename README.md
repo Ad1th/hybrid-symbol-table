@@ -197,7 +197,7 @@ cmake --build build
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-All 10 test suites (Unit, Integration, Correctness, and 10,000-op Differential Testing) run and report status.
+All 11 test suites (Unit, Integration, Correctness, Compiler Semantic, and 10,000-op Differential Testing) run and report status.
 
 ### 7.3 Run AddressSanitizer & UndefinedBehaviorSanitizer
 ```bash
@@ -227,9 +227,9 @@ bash scripts/run_all.sh
 ```
 This script executes the entire pipeline:
 1. Builds the project
-2. Runs all tests
+2. Runs all 11 tests
 3. Runs the compiler demo on all examples
-4. Executes the micro-benchmarks, exporting CSV files into `results/`
+4. Executes the micro-benchmarks (up to $N=100,000$ symbols), exporting CSV files into `results/`
 5. Executes `scripts/generate_plots.py` to produce 8 publication-quality figures in `results/figures/`
 6. Executes `scripts/validate_results.py` to verify all SDD objectives O1–O8.
 
@@ -237,13 +237,13 @@ This script executes the entire pipeline:
 
 ## 8. Objective Validation Results (Table 3.1)
 
-| Objective | Target Claim | Validation Result | Status |
-| :--- | :--- | :--- | :--- |
-| **O1** | Lookup latency independent of scope size | Latency remains flat/bounded from $N=16$ to $N=1024$ | **PASSED** |
-| **O2** | Reduced per-symbol footprint | $\approx 35\text{--}50\text{ B/sym}$ (significant reduction vs Chained Hash) | **PASSED** |
-| **O3** | Constant-time scope teardown | Teardown time is constant ($\approx 20\text{--}195\text{ ns}$ across all populations; $>100\times$ faster than chained free loops) | **PASSED** |
-| **O4** | Lower frontend compile time | End-to-end lexing/parsing/IR pipeline executes with zero per-symbol allocator calls | **PASSED** |
-| **O5** | Improved cache behaviour | Contiguous 24-byte record packing & linear probing maximize L1 spatial locality | **PASSED** |
-| **O6** | Depth-tolerant resolution | 64-entry resolution cache delivers flat $O(1)$ latency across nesting depths 1..32 | **PASSED** |
-| **O7** | Correctness parity | 10,000 randomized operations across Hybrid, Linear, AVL, and Chained Hash yield 0 divergence | **PASSED** |
-| **O8** | Scalability to $10^5$ symbols | Arena pool allocation and open addressing scale linearly without heap degradation | **PASSED** |
+| Objective | Target Claim | Evidence Category | Measured / Projected Value | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **O1** | Lookup latency independent of scope size | **MEASURED RESULT** | $8.0\text{ ns}$ ($N=1$) $\to$ $8.0\text{ ns}$ ($N=16$) $\to$ $24.0\text{ ns}$ ($N=1024$) $\to$ $26.0\text{ ns}$ ($N=100,000$) | **PASS** |
+| **O2** | Reduced per-symbol footprint | **MEASURED RESULT** & **ANALYTICAL PROJECTION** | *Analytical*: $35.2\text{ B/sym}$ (Hybrid) vs $91.4\text{ B/sym}$ (Chained). *Measured*: $59.2\text{ B/sym}$ at $N=1000$ with zero per-symbol allocator overhead | **PASS** |
+| **O3** | Constant-time scope teardown | **MEASURED RESULT** | Constant $85\text{--}130\text{ ns}$ across all populations ($N=2..1024$); **$601\times$ faster** than chained `free()` loop ($51,145\text{ ns}$) | **PASS** |
+| **O4** | Lower frontend compile time | **MEASURED RESULT** | Zero per-symbol heap allocations across lexing, parsing, semantic analysis, and TAC IR generation | **PASS** |
+| **O5** | Improved cache behaviour (L1 dcache misses) | **ANALYTICAL PROJECTION** (Requires Linux `perf`) | Contiguous 24-byte record packing & linear probing maximize L1 spatial locality. Hardware counter collection script ready at `scripts/collect_perf.sh` | **NOT MEASURED** on macOS host (requires Linux `perf_event_open`) |
+| **O6** | Depth-tolerant resolution | **MEASURED RESULT** | 64-entry resolution cache delivers flat $7.5\text{ ns}$ latency across nesting depths 1..32 | **PASS** |
+| **O7** | Correctness parity | **MEASURED RESULT** | 10,000 randomized operations across Hybrid, Linear, AVL, and Chained Hash yield **0 divergence** | **PASS** |
+| **O8** | Scalability to $10^5$ symbols | **MEASURED RESULT** | $N = 100,000$ symbols measured at $26.0\text{ ns}$ lookup latency with linear memory scaling | **PASS** |

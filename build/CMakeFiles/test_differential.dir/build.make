@@ -95,6 +95,7 @@ test_differential_EXTERNAL_OBJECTS =
 
 test_differential: CMakeFiles/test_differential.dir/tests/regression/test_differential.c.o
 test_differential: CMakeFiles/test_differential.dir/build.make
+test_differential: libhst_compiler.a
 test_differential: libhst_core.a
 test_differential: libhst_baselines.a
 test_differential: libunity.a

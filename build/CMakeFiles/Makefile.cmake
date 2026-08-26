@@ -60,6 +60,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_hash.dir/DependInfo.cmake"
   "CMakeFiles/test_cache.dir/DependInfo.cmake"
   "CMakeFiles/test_ordered_index.dir/DependInfo.cmake"
+  "CMakeFiles/test_compiler.dir/DependInfo.cmake"
   "CMakeFiles/test_integration.dir/DependInfo.cmake"
   "CMakeFiles/test_correctness.dir/DependInfo.cmake"
   "CMakeFiles/test_namespaces.dir/DependInfo.cmake"

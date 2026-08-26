@@ -95,6 +95,7 @@ test_hash_EXTERNAL_OBJECTS =
 
 test_hash: CMakeFiles/test_hash.dir/tests/unit/test_hash.c.o
 test_hash: CMakeFiles/test_hash.dir/build.make
+test_hash: libhst_compiler.a
 test_hash: libhst_core.a
 test_hash: libhst_baselines.a
 test_hash: libunity.a

@@ -1,11 +1,12 @@
-test_arena 3 0.00208488
-test_interner 4 0.00128264
-test_scope 4 0.00244662
-test_hash 4 0.00409936
-test_cache 4 0.0012525
-test_ordered_index 4 0.00167017
-test_integration 3 0.00373068
-test_correctness 4 0.00360052
-test_namespaces 3 0.00181658
-test_differential 2 0.00727317
+test_arena 5 0.00305994
+test_interner 5 0.00445276
+test_scope 5 0.00453977
+test_hash 5 0.0191146
+test_cache 5 0.0139568
+test_ordered_index 5 0.00182904
+test_integration 5 0.00394052
+test_correctness 5 0.00917283
+test_namespaces 5 0.00473519
+test_differential 5 0.0134378
+test_compiler 4 0.0362893
 ---

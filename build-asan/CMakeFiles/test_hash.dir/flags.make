@@ -4,7 +4,7 @@
 # compile C with /Library/Developer/CommandLineTools/usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/Users/adith/hybrid-symbol-table/include -I/Users/adith/hybrid-symbol-table/src -I/Users/adith/hybrid-symbol-table/baselines -I/Users/adith/hybrid-symbol-table/baselines/linear -I/Users/adith/hybrid-symbol-table/baselines/avl -I/Users/adith/hybrid-symbol-table/baselines/chained_hash -I/Users/adith/hybrid-symbol-table/tests/unity
+C_INCLUDES = -I/Users/adith/hybrid-symbol-table/include -I/Users/adith/hybrid-symbol-table/src -I/Users/adith/hybrid-symbol-table/baselines -I/Users/adith/hybrid-symbol-table/compiler -I/Users/adith/hybrid-symbol-table/baselines/linear -I/Users/adith/hybrid-symbol-table/baselines/avl -I/Users/adith/hybrid-symbol-table/baselines/chained_hash -I/Users/adith/hybrid-symbol-table/tests/unity
 
 C_FLAGSarm64 = -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wall -Wextra -Wpedantic -Wno-unused-parameter
 

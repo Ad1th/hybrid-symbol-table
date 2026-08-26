@@ -25,10 +25,10 @@ jobs:
         run: |
           sudo apt-get update
           if [ "${{ matrix.compiler }}" = "gcc" ]; then
-            sudo apt-get install -y gcc-13 g++-13 ninja-build
+            sudo apt-get install -y gcc-13 g++-13 ninja-build valgrind linux-tools-common linux-tools-generic linux-tools-$(uname -r) || true
             echo "CC=gcc-13" >> $GITHUB_ENV
           else
-            sudo apt-get install -y clang-17 llvm-17 ninja-build
+            sudo apt-get install -y clang-17 llvm-17 ninja-build valgrind linux-tools-common linux-tools-generic linux-tools-$(uname -r) || true
             echo "CC=clang-17" >> $GITHUB_ENV
           fi
 
@@ -67,3 +67,18 @@ jobs:
           ./build/hst-benchmark
           python scripts/generate_plots.py
           python scripts/validate_results.py
+
+      - name: Attempt Hardware Counter Collection (O5 on Linux)
+        if: runner.os == 'Linux'
+        run: |
+          bash scripts/collect_perf.sh > results/perf_stat.txt 2>&1 || true
+          bash scripts/collect_massif.sh || true
+
+      - name: Upload Results & Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results-${{ matrix.os }}-${{ matrix.compiler }}
+          path: |
+            results/*.csv
+            results/figures/*.png
+            results/*.txt

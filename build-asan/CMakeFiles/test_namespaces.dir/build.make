@@ -95,6 +95,7 @@ test_namespaces_EXTERNAL_OBJECTS =
 
 test_namespaces: CMakeFiles/test_namespaces.dir/tests/correctness/test_namespaces.c.o
 test_namespaces: CMakeFiles/test_namespaces.dir/build.make
+test_namespaces: libhst_compiler.a
 test_namespaces: libhst_core.a
 test_namespaces: libhst_baselines.a
 test_namespaces: libunity.a

@@ -95,6 +95,7 @@ test_interner_EXTERNAL_OBJECTS =
 
 test_interner: CMakeFiles/test_interner.dir/tests/unit/test_interner.c.o
 test_interner: CMakeFiles/test_interner.dir/build.make
+test_interner: libhst_compiler.a
 test_interner: libhst_core.a
 test_interner: libhst_baselines.a
 test_interner: libunity.a

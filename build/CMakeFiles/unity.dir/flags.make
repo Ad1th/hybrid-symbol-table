@@ -6,7 +6,7 @@ C_DEFINES =
 
 C_INCLUDES = -I/Users/adith/hybrid-symbol-table/include -I/Users/adith/hybrid-symbol-table/tests/unity
 
-C_FLAGSarm64 = -std=c11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wall -Wextra -Wpedantic -Wno-unused-parameter
+C_FLAGSarm64 = -O3 -DNDEBUG -std=c11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wall -Wextra -Wpedantic -Wno-unused-parameter
 
-C_FLAGS = -std=c11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wall -Wextra -Wpedantic -Wno-unused-parameter
+C_FLAGS = -O3 -DNDEBUG -std=c11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -Wall -Wextra -Wpedantic -Wno-unused-parameter
 

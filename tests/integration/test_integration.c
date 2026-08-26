@@ -102,8 +102,106 @@ void test_full_lifecycle_and_shadowing(void) {
     hst_destroy(table);
 }
 
+void test_cache_shadowing_exact_protocol(void) {
+    hst_table_t *table = NULL;
+    hst_create(NULL, &table);
+
+    hst_symid_t sym_target = 0;
+    hst_intern(table, "target_var", 0, &sym_target);
+    hst_symbol_attrs_t attrs = {HST_TYPE_ID_INT, 0, HST_FLAG_NS_ORDINARY, 1, 1};
+
+    /* 1. Outer declaration in global scope */
+    hst_handle_t h_outer = 0;
+    hst_insert(table, sym_target, &attrs, &h_outer);
+
+    /* 1. Outer lookup (miss, loads cache) */
+    hst_handle_t res = 0;
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_target, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_outer, res);
+
+    /* 2. Cache hit verification */
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_target, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_outer, res);
+
+    /* 3. Enter inner scope */
+    hst_scope_id_t sid_inner = 0;
+    hst_enter_scope(table, &sid_inner);
+
+    /* 4. Declare same name in inner scope */
+    hst_handle_t h_inner = 0;
+    attrs.offset = 16;
+    hst_insert(table, sym_target, &attrs, &h_inner);
+    TEST_ASSERT(h_inner != h_outer);
+
+    /* 5. Lookup MUST return INNER symbol immediately */
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_target, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_inner, res);
+
+    /* 6. Exit inner scope */
+    hst_exit_scope(table);
+
+    /* 7. Lookup MUST return OUTER symbol */
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_target, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_outer, res);
+
+    hst_destroy(table);
+}
+
+void test_tier_b_large_scope_shadowing(void) {
+    hst_table_t *table = NULL;
+    hst_create(NULL, &table);
+
+    hst_symid_t sym_shared = 0;
+    hst_intern(table, "shared_counter", 0, &sym_shared);
+    hst_symbol_attrs_t attrs = {HST_TYPE_ID_INT, 0, HST_FLAG_NS_ORDINARY, 1, 1};
+
+    /* Global scope: 20 symbols -> Tier B */
+    for (int i = 0; i < 20; ++i) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "g_sym_%d", i);
+        hst_symid_t s = 0;
+        hst_intern(table, buf, 0, &s);
+        hst_handle_t h = 0;
+        hst_insert(table, s, &attrs, &h);
+    }
+    hst_handle_t h_g_shared = 0;
+    hst_insert(table, sym_shared, &attrs, &h_g_shared);
+
+    /* Enter inner scope and populate with 30 symbols -> Tier B */
+    hst_scope_id_t sid_inner = 0;
+    hst_enter_scope(table, &sid_inner);
+
+    for (int i = 0; i < 30; ++i) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "loc_sym_%d", i);
+        hst_symid_t s = 0;
+        hst_intern(table, buf, 0, &s);
+        hst_handle_t h = 0;
+        hst_insert(table, s, &attrs, &h);
+    }
+    hst_handle_t h_loc_shared = 0;
+    attrs.offset = 40;
+    hst_insert(table, sym_shared, &attrs, &h_loc_shared);
+
+    /* Lookup shared_counter in inner Tier-B scope -> must return h_loc_shared */
+    hst_handle_t res = 0;
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_shared, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_loc_shared, res);
+
+    /* Exit inner scope */
+    hst_exit_scope(table);
+
+    /* Lookup shared_counter in global Tier-B scope -> must return h_g_shared */
+    TEST_ASSERT_EQUAL_INT(HST_OK, hst_lookup(table, sym_shared, &res));
+    TEST_ASSERT_EQUAL_UINT32(h_g_shared, res);
+
+    hst_destroy(table);
+}
+
 int main(void) {
     UnityBegin("test_integration.c");
     RUN_TEST(test_full_lifecycle_and_shadowing);
+    RUN_TEST(test_cache_shadowing_exact_protocol);
+    RUN_TEST(test_tier_b_large_scope_shadowing);
     return UnityEnd();
 }

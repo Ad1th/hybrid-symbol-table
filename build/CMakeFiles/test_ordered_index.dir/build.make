@@ -95,6 +95,7 @@ test_ordered_index_EXTERNAL_OBJECTS =
 
 test_ordered_index: CMakeFiles/test_ordered_index.dir/tests/unit/test_ordered_index.c.o
 test_ordered_index: CMakeFiles/test_ordered_index.dir/build.make
+test_ordered_index: libhst_compiler.a
 test_ordered_index: libhst_core.a
 test_ordered_index: libhst_baselines.a
 test_ordered_index: libunity.a

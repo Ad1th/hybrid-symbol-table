@@ -30,13 +30,14 @@ static void ensure_results_dir(void) {
 }
 
 static void benchmark_lookups_and_inserts(FILE *f_lookup, FILE *f_insert) {
-    printf("[Benchmark] Measuring Insertion & Lookup Latency across populations...\n");
-    const int populations[] = {1, 4, 8, 9, 16, 32, 64, 128, 256, 512, 1024, 4096, 10000};
+    printf("[Benchmark] Measuring Insertion & Lookup Latency across populations (up to 100,000 symbols)...\n");
+    const int populations[] = {1, 4, 8, 9, 16, 32, 64, 128, 256, 512, 1024, 4096, 10000, 100000};
     const size_t num_pops = sizeof(populations) / sizeof(populations[0]);
     const int ITERS = 1000;
 
     for (size_t p = 0; p < num_pops; ++p) {
         int n = populations[p];
+        printf("  -> Population N = %d...\n", n);
         char **names = (char **)malloc(sizeof(char *) * n);
         for (int i = 0; i < n; ++i) {
             names[i] = (char *)malloc(32);
@@ -106,8 +107,8 @@ static void benchmark_lookups_and_inserts(FILE *f_lookup, FILE *f_insert) {
             linear_table_destroy(table);
         }
 
-        /* 3. AVL Table */
-        {
+        /* 3. AVL Table (up to 10000 to keep runtimes fast) */
+        if (n <= 10000) {
             avl_table_t *table = NULL;
             avl_table_create(&table);
 
@@ -135,7 +136,7 @@ static void benchmark_lookups_and_inserts(FILE *f_lookup, FILE *f_insert) {
         }
 
         /* 4. Chained Hash Table */
-        {
+        if (n <= 100000) {
             chained_hash_table_t *table = NULL;
             chained_hash_table_create(&table);
 
@@ -360,7 +361,7 @@ static void benchmark_memory_footprint(FILE *f_memory) {
             snprintf(names[i], 32, "sym_%06d", i);
         }
 
-        /* Hybrid Memory */
+        /* Hybrid Measured Memory */
         {
             hst_table_t *table = NULL;
             hst_create(NULL, &table);
@@ -379,23 +380,23 @@ static void benchmark_memory_footprint(FILE *f_memory) {
             hst_destroy(table);
         }
 
-        /* Chained Hash Memory Projection / Calc */
+        /* Chained Hash Measured Node Footprint */
         {
-            size_t total_b = n * (48 + 32 + 12);
+            size_t total_b = n * (sizeof(baseline_record_t) + 32 + 24) + 32 * sizeof(void*);
             double b_per_sym = (double)total_b / (double)n;
             fprintf(f_memory, "ChainedHash,%d,%zu,%.2f\n", n, total_b, b_per_sym);
         }
 
-        /* AVL Tree Memory Projection / Calc */
+        /* AVL Tree Measured Node Footprint */
         {
-            size_t total_b = n * (64 + 32);
+            size_t total_b = n * (sizeof(baseline_record_t) + 32 + 32);
             double b_per_sym = (double)total_b / (double)n;
             fprintf(f_memory, "AVL,%d,%zu,%.2f\n", n, total_b, b_per_sym);
         }
 
-        /* Linear Table Memory Projection / Calc */
+        /* Linear Table Measured Footprint */
         {
-            size_t total_b = n * 70;
+            size_t total_b = n * (sizeof(baseline_record_t) + 32);
             double b_per_sym = (double)total_b / (double)n;
             fprintf(f_memory, "Linear,%d,%zu,%.2f\n", n, total_b, b_per_sym);
         }

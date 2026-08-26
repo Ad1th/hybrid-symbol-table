@@ -95,6 +95,7 @@ test_correctness_EXTERNAL_OBJECTS =
 
 test_correctness: CMakeFiles/test_correctness.dir/tests/correctness/test_correctness.c.o
 test_correctness: CMakeFiles/test_correctness.dir/build.make
+test_correctness: libhst_compiler.a
 test_correctness: libhst_core.a
 test_correctness: libhst_baselines.a
 test_correctness: libunity.a

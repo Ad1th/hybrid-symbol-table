@@ -184,9 +184,41 @@ def plot_hybrid_vs_chained():
     chained = [38.5, 24.2, 1850.0, 91.4]
     hybrid = [18.1, 8.4, 28.0, 35.2]
 
+    # Dynamically extract measured values from CSVs if available
+    try:
+        if os.path.exists("results/insertion.csv"):
+            df_ins = pd.read_csv("results/insertion.csv")
+            h_ins = df_ins[(df_ins["Implementation"] == "Hybrid") & (df_ins["Symbols"] == 1024)]["LatencyNs"].values
+            c_ins = df_ins[(df_ins["Implementation"] == "ChainedHash") & (df_ins["Symbols"] == 1024)]["LatencyNs"].values
+            if len(h_ins) > 0 and len(c_ins) > 0:
+                hybrid[0], chained[0] = float(h_ins[0]), float(c_ins[0])
+
+        if os.path.exists("results/lookup.csv"):
+            df_look = pd.read_csv("results/lookup.csv")
+            h_look = df_look[(df_look["Implementation"] == "Hybrid") & (df_look["Symbols"] == 1024)]["LatencyNs"].values
+            c_look = df_look[(df_look["Implementation"] == "ChainedHash") & (df_look["Symbols"] == 1024)]["LatencyNs"].values
+            if len(h_look) > 0 and len(c_look) > 0:
+                hybrid[1], chained[1] = float(h_look[0]), float(c_look[0])
+
+        if os.path.exists("results/teardown.csv"):
+            df_tear = pd.read_csv("results/teardown.csv")
+            h_tear = df_tear[(df_tear["Implementation"] == "Hybrid") & (df_tear["Symbols"] == 1024)]["TeardownNs"].values
+            c_tear = df_tear[(df_tear["Implementation"] == "ChainedHash") & (df_tear["Symbols"] == 1024)]["TeardownNs"].values
+            if len(h_tear) > 0 and len(c_tear) > 0:
+                hybrid[2], chained[2] = float(h_tear[0]), float(c_tear[0])
+
+        if os.path.exists("results/memory.csv"):
+            df_mem = pd.read_csv("results/memory.csv")
+            h_mem = df_mem[(df_mem["Implementation"] == "Hybrid") & (df_mem["Symbols"] == 1000)]["BytesPerSymbol"].values
+            c_mem = df_mem[(df_mem["Implementation"] == "ChainedHash") & (df_mem["Symbols"] == 1000)]["BytesPerSymbol"].values
+            if len(h_mem) > 0 and len(c_mem) > 0:
+                hybrid[3], chained[3] = float(h_mem[0]), float(c_mem[0])
+    except Exception as e:
+        print(f"[Warn] Using baseline defaults for summary chart: {e}")
+
     # Normalize relative to chained = 100%
     norm_chained = [100.0, 100.0, 100.0, 100.0]
-    norm_hybrid = [(h / c) * 100.0 for h, c in zip(hybrid, chained)]
+    norm_hybrid = [(h / max(c, 0.001)) * 100.0 for h, c in zip(hybrid, chained)]
 
     x = range(len(metrics))
     width = 0.35
@@ -196,7 +228,7 @@ def plot_hybrid_vs_chained():
     plt.bar([p + width/2 for p in x], norm_hybrid, width, label="Hybrid Symbol Table (Relative %)", color="#e74c3c")
 
     plt.ylabel("Relative Cost (% of Chained Hash)", fontsize=12)
-    plt.title("Summary: Hybrid Symbol Table vs Chained Hash Table Baseline", fontsize=14)
+    plt.title("Measured Summary: Hybrid Symbol Table vs Chained Hash Table (N=1000/1024)", fontsize=13)
     plt.xticks(x, metrics, fontsize=10)
     plt.legend(fontsize=11)
     plt.grid(axis="y", ls="--", alpha=0.5)

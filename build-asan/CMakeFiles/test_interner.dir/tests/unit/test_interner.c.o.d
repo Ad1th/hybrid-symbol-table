@@ -63,4 +63,8 @@ CMakeFiles/test_interner.dir/tests/unit/test_interner.c.o: \
   /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_interner.h \
   /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_types.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdbool.h \
-  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_arena.h
+  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_arena.h \
+  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst.h \
+  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_hash.h \
+  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_metrics.h \
+  /Users/adith/hybrid-symbol-table/tests/unit/../../include/hst_scope.h

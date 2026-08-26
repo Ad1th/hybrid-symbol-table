@@ -95,6 +95,7 @@ test_integration_EXTERNAL_OBJECTS =
 
 test_integration: CMakeFiles/test_integration.dir/tests/integration/test_integration.c.o
 test_integration: CMakeFiles/test_integration.dir/build.make
+test_integration: libhst_compiler.a
 test_integration: libhst_core.a
 test_integration: libhst_baselines.a
 test_integration: libunity.a

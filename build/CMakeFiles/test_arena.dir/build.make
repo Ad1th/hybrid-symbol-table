@@ -95,6 +95,7 @@ test_arena_EXTERNAL_OBJECTS =
 
 test_arena: CMakeFiles/test_arena.dir/tests/unit/test_arena.c.o
 test_arena: CMakeFiles/test_arena.dir/build.make
+test_arena: libhst_compiler.a
 test_arena: libhst_core.a
 test_arena: libhst_baselines.a
 test_arena: libunity.a

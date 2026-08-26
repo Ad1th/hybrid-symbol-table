@@ -65,13 +65,23 @@ CMakeFiles/test_interner.dir/tests/unit/test_interner.c.o: /Users/adith/hybrid-s
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdbool.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/stddef.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h \
+  /Users/adith/hybrid-symbol-table/include/hst.h \
   /Users/adith/hybrid-symbol-table/include/hst_arena.h \
+  /Users/adith/hybrid-symbol-table/include/hst_hash.h \
   /Users/adith/hybrid-symbol-table/include/hst_interner.h \
+  /Users/adith/hybrid-symbol-table/include/hst_metrics.h \
+  /Users/adith/hybrid-symbol-table/include/hst_scope.h \
   /Users/adith/hybrid-symbol-table/include/hst_types.h \
   /Users/adith/hybrid-symbol-table/tests/unity/unity.h
 
 
 /Users/adith/hybrid-symbol-table/include/hst_types.h:
+
+/Users/adith/hybrid-symbol-table/include/hst_scope.h:
+
+/Users/adith/hybrid-symbol-table/include/hst_metrics.h:
+
+/Users/adith/hybrid-symbol-table/include/hst_hash.h:
 
 /Library/Developer/CommandLineTools/usr/lib/clang/21/include/stdint.h:
 
@@ -192,6 +202,8 @@ CMakeFiles/test_interner.dir/tests/unit/test_interner.c.o: /Users/adith/hybrid-s
 /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_ctermid.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/setjmp.h:
+
+/Users/adith/hybrid-symbol-table/include/hst.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_stdio.h:
 

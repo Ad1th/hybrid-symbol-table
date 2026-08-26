@@ -10,6 +10,7 @@
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_hash.dir
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_cache.dir
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_ordered_index.dir
+/Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_compiler.dir
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_integration.dir
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_correctness.dir
 /Users/adith/hybrid-symbol-table/build-asan/CMakeFiles/test_namespaces.dir

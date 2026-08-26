@@ -283,6 +283,19 @@ test_ordered_index/fast:
 .PHONY : test_ordered_index/fast
 
 #=============================================================================
+# Target rules for targets named test_compiler
+
+# Build rule for target.
+test_compiler: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_compiler
+.PHONY : test_compiler
+
+# fast build rule for target.
+test_compiler/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_compiler.dir/build.make CMakeFiles/test_compiler.dir/build
+.PHONY : test_compiler/fast
+
+#=============================================================================
 # Target rules for targets named test_integration
 
 # Build rule for target.
@@ -886,6 +899,30 @@ tests/unit/test_cache.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cache.dir/build.make CMakeFiles/test_cache.dir/tests/unit/test_cache.c.s
 .PHONY : tests/unit/test_cache.c.s
 
+tests/unit/test_compiler.o: tests/unit/test_compiler.c.o
+.PHONY : tests/unit/test_compiler.o
+
+# target to build an object file
+tests/unit/test_compiler.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_compiler.dir/build.make CMakeFiles/test_compiler.dir/tests/unit/test_compiler.c.o
+.PHONY : tests/unit/test_compiler.c.o
+
+tests/unit/test_compiler.i: tests/unit/test_compiler.c.i
+.PHONY : tests/unit/test_compiler.i
+
+# target to preprocess a source file
+tests/unit/test_compiler.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_compiler.dir/build.make CMakeFiles/test_compiler.dir/tests/unit/test_compiler.c.i
+.PHONY : tests/unit/test_compiler.c.i
+
+tests/unit/test_compiler.s: tests/unit/test_compiler.c.s
+.PHONY : tests/unit/test_compiler.s
+
+# target to generate assembly for a file
+tests/unit/test_compiler.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_compiler.dir/build.make CMakeFiles/test_compiler.dir/tests/unit/test_compiler.c.s
+.PHONY : tests/unit/test_compiler.c.s
+
 tests/unit/test_hash.o: tests/unit/test_hash.c.o
 .PHONY : tests/unit/test_hash.o
 
@@ -1022,6 +1059,7 @@ help:
 	@echo "... hst_core"
 	@echo "... test_arena"
 	@echo "... test_cache"
+	@echo "... test_compiler"
 	@echo "... test_correctness"
 	@echo "... test_differential"
 	@echo "... test_hash"
@@ -1100,6 +1138,9 @@ help:
 	@echo "... tests/unit/test_cache.o"
 	@echo "... tests/unit/test_cache.i"
 	@echo "... tests/unit/test_cache.s"
+	@echo "... tests/unit/test_compiler.o"
+	@echo "... tests/unit/test_compiler.i"
+	@echo "... tests/unit/test_compiler.s"
 	@echo "... tests/unit/test_hash.o"
 	@echo "... tests/unit/test_hash.i"
 	@echo "... tests/unit/test_hash.s"

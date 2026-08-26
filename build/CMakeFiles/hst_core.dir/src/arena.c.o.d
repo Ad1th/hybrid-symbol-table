@@ -94,5 +94,4 @@ CMakeFiles/hst_core.dir/src/arena.c.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_common.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/secure/_string.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/assert.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_assert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/_static_assert.h
